@@ -1,8 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-
-import '../../core/constants/app_colors.dart';
+import 'package:yourdeadline/core/constants/app_colors.dart';
 import 'package:yourdeadline/screens/onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -17,14 +16,18 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-   Navigator.pushReplacement(
-  context,
-  MaterialPageRoute(
-    builder: (_) => const OnboardingScreen(),
-  ),
-);
-
-
+    Timer(
+      const Duration(seconds: 2),
+      () {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const OnboardingScreen(),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               const Spacer(),
 
-              // Logo sementara
+              // Logo
               Container(
                 width: 90,
                 height: 90,

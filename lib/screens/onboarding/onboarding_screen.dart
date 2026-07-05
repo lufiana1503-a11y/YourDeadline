@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../core/constants/app_colors.dart';
+import '../auth/register_screen.dart'; // Import halaman Register yang kita buat sebelumnya
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -30,7 +32,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffFAF9F4),
+      backgroundColor: AppColors.background, // Menggunakan konstanta warna proyek
       body: SafeArea(
         child: Column(
           children: [
@@ -52,6 +54,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Image.asset(
                           "assets/images/logo.png",
                           width: 90,
+                          errorBuilder: (context, error, stackTrace) {
+                            // Placeholder jika berkas gambar belum ada di folder assets
+                            return Container(
+                              width: 90,
+                              height: 90,
+                              decoration: BoxDecoration(
+                                color: AppColors.primary,
+                                borderRadius: BorderRadius.circular(24),
+                              ),
+                              child: const Icon(Icons.timer_rounded, color: Colors.white, size: 45),
+                            );
+                          },
                         ),
                         const SizedBox(height: 30),
                         Text(
@@ -59,6 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           style: const TextStyle(
                             fontSize: 34,
                             fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -67,7 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 18,
-                            color: Colors.black54,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -88,7 +103,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   height: 8,
                   decoration: BoxDecoration(
                     color: currentPage == index
-                        ? const Color(0xff1B3022)
+                        ? AppColors.primary
                         : Colors.grey.shade400,
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -111,20 +126,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         curve: Curves.ease,
                       );
                     } else {
-                      // nanti menuju Login
+                      // Berpindah ke Halaman Pendaftaran Akun Baru sesuai desain Figma
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const RegisterScreen(),
+                        ),
+                      );
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff1B3022),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
+                    elevation: 0,
                   ),
                   child: Text(
                     currentPage == 2 ? "Mulai" : "Selanjutnya",
                     style: const TextStyle(
                       fontSize: 18,
                       color: Colors.white,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -137,3 +160,4 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
+}
