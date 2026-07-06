@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'core/constants/app_colors.dart'; // Impor warna dari core proyek Anda
+import 'screens/beranda/beranda_screen.dart'; // Jalur import yang benar menuju BerandaScreen
 
-// Placeholder untuk 4 halaman utama (nantinya dipisah ke file tersendiri)
-class BerandaScreen extends StatelessWidget { const BerandaScreen({super.key}); @override Widget build(BuildContext context) => const Center(child: Text('Halaman Beranda')); }
-class KalenderScreen extends StatelessWidget { const KalenderScreen({super.key}); @override Widget build(BuildContext context) => const Center(child: Text('Halaman Kalender')); }
-class StatistikScreen extends StatelessWidget { const StatistikScreen({super.key}); @override Widget build(BuildContext context) => const Center(child: Text('Halaman Statistik')); }
-class SetelanScreen extends StatelessWidget { const SetelanScreen({super.key}); @override Widget build(BuildContext context) => const Center(child: Text('Halaman Setelan')); }
+// Placeholder sementara untuk halaman yang belum kita buat
+class KalenderScreen extends StatelessWidget { const KalenderScreen({super.key}); @override Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Kalender'))); }
+class StatistikScreen extends StatelessWidget { const StatistikScreen({super.key}); @override Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Statistik'))); }
+class SetelanScreen extends StatelessWidget { const SetelanScreen({super.key}); @override Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Setelan'))); }
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -17,7 +18,7 @@ class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = [
-    const BerandaScreen(),
+    const BerandaScreen(), // Memanggil halaman beranda Anda yang sudah sesuai figma
     const KalenderScreen(),
     const StatistikScreen(),
     const SetelanScreen(),
@@ -32,38 +33,45 @@ class _MainNavigationState extends State<MainNavigation> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: Colors.grey.shade200, width: 1),
-          ),
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 12,
+              offset: const Offset(0, -4),
+            ),
+          ],
         ),
         child: NavigationBar(
           selectedIndex: _currentIndex,
+          elevation: 0,
+          backgroundColor: Colors.white,
+          indicatorColor: const Color(0xFFD3E5D7), // Warna lingkar hijau pastel saat aktif
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           onDestinationSelected: (index) {
             setState(() {
               _currentIndex = index;
             });
           },
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFD0E7D2), // Warna pill hijau muda saat aktif
           destinations: const [
             NavigationDestination(
-              icon: Icon(Icons.home_outlined, color: Colors.black54),
-              selectedIcon: Icon(Icons.home, color: Color(0xFF1B3322)),
+              icon: Icon(Icons.home_outlined, color: AppColors.textSecondary),
+              selectedIcon: Icon(Icons.home, color: AppColors.primary),
               label: 'Beranda',
             ),
             NavigationDestination(
-              icon: Icon(Icons.calendar_month_outlined, color: Colors.black54),
-              selectedIcon: Icon(Icons.calendar_month, color: Color(0xFF1B3322)),
+              icon: Icon(Icons.calendar_month_outlined, color: AppColors.textSecondary),
+              selectedIcon: Icon(Icons.calendar_month, color: AppColors.primary),
               label: 'Kalender',
             ),
             NavigationDestination(
-              icon: Icon(Icons.bar_chart_outlined, color: Colors.black54),
-              selectedIcon: Icon(Icons.bar_chart, color: Color(0xFF1B3322)),
+              icon: Icon(Icons.bar_chart_outlined, color: AppColors.textSecondary),
+              selectedIcon: Icon(Icons.bar_chart, color: AppColors.primary),
               label: 'Statistik',
             ),
             NavigationDestination(
-              icon: Icon(Icons.settings_outlined, color: Colors.black54),
-              selectedIcon: Icon(Icons.settings, color: Color(0xFF1B3322)),
+              icon: Icon(Icons.settings_outlined, color: AppColors.textSecondary),
+              selectedIcon: Icon(Icons.settings, color: AppColors.primary),
               label: 'Setelan',
             ),
           ],

@@ -1,25 +1,11 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/app_colors.dart';
-import '../beranda/beranda_screen.dart';
+import '../../core/constants/app_colors.dart'; // Sesuaikan path ini dengan project-mu
+import '../beranda/beranda_screen.dart';       // IMPORT halaman beranda yang baru kita buat
 
-// Placeholder untuk halaman lain yang akan menyusul
-class KalenderScreen extends StatelessWidget {
-  const KalenderScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Kalender')));
-}
-
-class StatistikScreen extends StatelessWidget {
-  const StatistikScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Statistik')));
-}
-
-class SetelanScreen extends StatelessWidget {
-  const SetelanScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Setelan')));
-}
+// Placeholder sementara hanya untuk halaman yang BELUM kita buat kodenya
+class KalenderScreen extends StatelessWidget { const KalenderScreen({super.key}); @override Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Kalender'))); }
+class StatistikScreen extends StatelessWidget { const StatistikScreen({super.key}); @override Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Statistik'))); }
+class SetelanScreen extends StatelessWidget { const SetelanScreen({super.key}); @override Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Setelan'))); }
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -31,8 +17,9 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
+  // Pastikan di sini memanggil const BerandaScreen(), bukan widget teks biasa!
   final List<Widget> _screens = [
-    const BerandaScreen(),
+    const BerandaScreen(), // <-- INI YANG HARUS DIGANTI
     const KalenderScreen(),
     const StatistikScreen(),
     const SetelanScreen(),
@@ -60,7 +47,7 @@ class _MainNavigationState extends State<MainNavigation> {
           selectedIndex: _currentIndex,
           elevation: 0,
           backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFD3E5D7), // Hijau muda soft melingkar saat aktif
+          indicatorColor: const Color(0xFFD3E5D7), 
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           onDestinationSelected: (index) {
             setState(() {
